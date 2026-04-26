@@ -25,7 +25,7 @@ const taskSchema = new mongoose.Schema({
   updatedAt: { type: Date, default: Date.now }
 });
 
-taskSchema.pre('save', function(next) {
+taskSchema.pre('save', function (next) {
   this.updatedAt = Date.now();
   next();
 });
@@ -33,7 +33,7 @@ taskSchema.pre('save', function(next) {
 const Task = mongoose.model('Task', taskSchema);
 
 // ─── Health Check ──────────────────────────────────────────
-app.get('/health', (req, res) => {
+app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', service: 'backend', timestamp: new Date().toISOString() });
 });
 

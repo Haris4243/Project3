@@ -1,0 +1,17 @@
+# ─── Ansible Master Playbook ────────────────────────────────
+# Configures the EC2 instance with Docker, MicroK8s, and ArgoCD
+---
+- name: Configure Task Manager Application Server
+  hosts: app_servers
+  become: true
+  gather_facts: true
+
+  vars:
+    dockerhub_username: "msalmanjaved"   # ← Replace with your DockerHub username
+    github_repo: "Salmanjaved03/project3"    # ← Replace with your GitHub repo
+    argocd_version: "v2.9.3"
+
+  roles:
+    - docker
+    - microk8s
+    - argocd

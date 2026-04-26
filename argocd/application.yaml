@@ -1,0 +1,28 @@
+# ─── ArgoCD Application Configuration ───────────────────────
+# This resource tells ArgoCD to monitor the k8s/ directory
+# in your GitHub repo and auto-sync changes to the cluster.
+
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: taskmanager
+  namespace: argocd
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/Salmanjaved03/project3.git  # ← Replace with your repo URL
+    targetRevision: main
+    path: k8s  # Directory containing Kubernetes manifests
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+
+  syncPolicy:
+    automated:
+      prune: true       # Delete resources that are no longer in Git
+      selfHeal: true     # Revert manual changes made to the cluster
+    syncOptions:
+      - CreateNamespace=true
+      - ApplyOutOfSyncOnly=true
